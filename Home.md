@@ -16,9 +16,10 @@ Once the mod is installed, any pack can add an animated trim that shimmers, puls
 ## Example pack
 
 Everything in this wiki is demonstrated by a ready-to-clone example that adds the **Raw Copper** animated trim:
+https://github.com/TheFlyingEnt/EntArmorTrimExpanded-Example
 
 ```
-git clone <TBA>
+git clone TheFlyingEnt/EntArmorTrimExpanded-Example
 ```
 
 > This contains a complete **data pack** and **resource pack** for `raw_copper` you can copy from or drop straight into your world.
