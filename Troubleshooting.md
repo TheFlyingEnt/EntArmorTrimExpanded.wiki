@@ -38,14 +38,21 @@ Fix the name so the atlas key, the value's path, and the PNG file name all agree
 
 ---
 
-### Can't apply it in the smithing table
+### Can't apply it in the smithing table (but `/give` works)
 
-- **Ingredient not tagged.** Add your item to `data/minecraft/tags/item/trim_materials.json`.
+This is the most common issue with a new material, and it almost always means the **provider file is missing**.
+
+- **No `trim_providers` file.** The `#trim_materials` tag only lets the item sit in the material slot — it doesn't say *which* material to apply. You must also add `data/<ns>/entate/trim_providers/<name>.json`:
+  ```json
+  { "item": "minecraft:raw_copper", "material": "example:raw_copper" }
+  ```
+  Without it the recipe produces no result even though `/give` still works. See [Creating an Animated Trim §1.4](Creating-an-Animated-Trim).
+- **`item`/`material` typo.** The `item` must be a real item id (and be in the tag), and `material` must exactly match your `trim_material` id. Check the log for `references unknown item`/`references unknown trim material`.
+- **Ingredient not tagged.** The item must also be in `data/minecraft/tags/item/trim_materials.json`.
 - **You wiped the vanilla tag.** If you wrote `"replace": true`, only your item is a trim material now. Use `"replace": false`.
 - **Data pack not loaded.** `/reload`, and make sure the data pack is enabled (`/datapack list`).
 
 ---
-
 ### The trim renders but as the wrong/blank colours
 
 - **`asset_name` mismatch.** The `asset_name` in the material JSON must equal the palette base name and the atlas base key (`raw_copper`). If they differ, the game builds a sprite name your palettes don't cover.
