@@ -90,6 +90,26 @@ This tag tells the smithing table which items are trim materials. Adding `minecr
 
 That's the whole data pack. The material now exists and can be applied - but it will look like a blank/placeholder trim until the resource pack gives it colours.
 
+### 1.4 The provider — `data/example/entate/trim_providers/raw_copper.json`
+
+The tag above only makes the item *accepted* in the slot. It does **not** tell the smithing table *which trim material to apply* - vanilla reads that from the item's built-in `minecraft:provides_trim_material` component, which only vanilla materials (iron, copper ingot, diamond…) have and a data pack cannot add on its own.
+
+This file is how *Ent's Armor Trim Expanded* bridges that gap: it maps your ingredient item to your material.
+
+```json
+{
+  "item": "minecraft:raw_copper",
+  "material": "example:raw_copper"
+}
+```
+
+- **`item`** — the ingredient placed in the smithing table (must also be in the tag from 1.3).
+- **`material`** — your trim material id (`<namespace>:<name>`, matching the `trim_material` file from 1.2).
+
+> **Without this file the material works via `/give` but *not* in a smithing table** — the recipe produces no result. This is the most common reason a new trim "won't apply". The file name can be anything; only the `item`/`material` values inside matter.
+
+That's the whole data pack. The material now exists, is accepted in the smithing table, and knows what to apply — but it will look like a blank/placeholder trim until the resource pack gives it colours.
+
 ---
 
 ## Part 2 - The resource pack
