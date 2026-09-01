@@ -234,16 +234,6 @@ The trim should animate through your copper frames. 🎉
 
 ---
 
-## Part 3 - Inventory icon overlay (advanced, optional)
-
-Everything above makes the trim animate on **worn armor** - the main event, and completely conflict-free with other packs.
-
-The trim on the **inventory item icon** is a separate, much more involved system: it needs a second atlas (`items.json`), a per-armor overlay **model**, and an override of every armor item's **item definition** (`assets/minecraft/items/<armor>.json`). Those item-definition files are *full overrides* that don't merge, so only one pack can own them.
-
-Because of that, the inventory overlay is best produced by the **[generator](Using-the-Generator)** (pass `--client-jar`), which writes all of it for you. If you only need the worn-armor trim, you can skip this entirely.
-
----
-
 ## Recap checklist
 
 - [ ] `data/<ns>/trim_material/raw_copper.json` with `asset_name: "raw_copper"`
