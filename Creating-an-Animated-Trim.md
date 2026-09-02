@@ -20,7 +20,9 @@ You'll create two packs. They can be two separate folders, or one folder contain
 raw_copper_datapack/
 ├── pack.mcmeta
 └── data/
-    ├── example/trim_material/raw_copper.json
+    ├── example/
+        ├── trim_material/raw_copper.json
+        ├── entate/trim_providers/raw_copper.json            # Only for 1.21.5+ (i.e 26.2)
     └── minecraft/tags/item/trim_materials.json
 
 raw_copper_resourcepack/
@@ -58,6 +60,22 @@ The data pack registers the material and makes it usable in a smithing table.
 
 ### 1.2 The trim material - `data/example/trim_material/raw_copper.json`
 
+
+**_1.21.1: (Before 1.21.5)_**
+```json
+{
+  "asset_name": "raw_copper",
+  "description": {
+    "translate": "trim_material.example.raw_copper",
+    "color": "#B86A3C"
+  },
+  "ingredient": "minecraft:raw_copper",
+  "item_model_index": 0.35
+}
+```
+<br>
+
+**_1.21.5+ (i.e 26.2):_**
 ```json
 {
   "asset_name": "raw_copper",
@@ -91,6 +109,7 @@ This tag tells the smithing table which items are trim materials. Adding `minecr
 That's the whole data pack. The material now exists and can be applied - but it will look like a blank/placeholder trim until the resource pack gives it colours.
 
 ### 1.4 The provider — `data/example/entate/trim_providers/raw_copper.json`
+### **ONLY for 1.21.5+ (i.e 26.2)**
 
 The tag above only makes the item *accepted* in the slot. It does **not** tell the smithing table *which trim material to apply* - vanilla reads that from the item's built-in `minecraft:provides_trim_material` component, which only vanilla materials (iron, copper ingot, diamond…) have and a data pack cannot add on its own.
 
